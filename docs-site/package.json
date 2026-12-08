@@ -1,0 +1,14 @@
+{
+  "name": "rarefinds-docs-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static GitHub Pages build for the RareFinds Phase 0 documentation.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0"
+  }
+}
