@@ -36,6 +36,9 @@ Added:
   `publish.mjs`, which copies only the generated HTML to the public
   `acharyanandusaji/RareFinds-docs` repository. The source repository stays
   private. Published at <https://acharyanandusaji.github.io/RareFinds-docs/>.
+- Repository made public and Pages enabled on the main repository at
+  <https://acharyanandusaji.github.io/RareFinds/>. The `RareFinds-docs` mirror
+  is now optional; the main repo's Pages workflow is the primary docs site.
 
 Changed after review:
 

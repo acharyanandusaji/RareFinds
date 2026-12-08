@@ -28,10 +28,9 @@ The three decisions that need your explicit confirmation before Phase 1:
 custom NestJS vs Medusa, GST/invoicing posture, and VPS vs serverless hosting.
 Defaults are applied and explained in `docs/DECISIONS.md`.
 
-**Read-only HTML version:** <https://acharyanandusaji.github.io/RareFinds-docs/>
-(GitHub Pages, served from the public `acharyanandusaji/RareFinds-docs`
-repository). The source repository stays private; only the generated static
-HTML is published. The site renders these documents only; it is not the
+**Read-only HTML version:** <https://acharyanandusaji.github.io/RareFinds/>
+(GitHub Pages, built from `main` by `.github/workflows/pages.yml`). This
+repository is public. The site renders these documents only; it is not the
 storefront and has no API, database, or payment processing.
 
 ---
@@ -88,8 +87,7 @@ node docs-site/build.mjs
 # 4. Preview the built site locally.
 npx --yes serve _site -l 4173
 
-# 5. Publish the built site to the public docs-only repository.
-#    Requires authenticated git/gh; the source repo itself stays private.
+# 5. Optional: mirror the built site to RareFinds-docs.
 node docs-site/publish.mjs
 ```
 
