@@ -27,6 +27,7 @@ const SKIP_DIRS = new Set([
   "playwright-report",
   "test-results",
   ".turbo",
+  "_site",
 ]);
 
 const errors = [];
