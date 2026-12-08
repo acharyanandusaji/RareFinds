@@ -17,8 +17,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
 const OUT = join(ROOT, "_site");
 
-const REPO = process.env.GITHUB_REPOSITORY || "acharyanandusaji/RareFinds";
-const SITE_URL = (process.env.SITE_URL || `https://${REPO.split("/")[0]}.github.io/${REPO.split("/")[1]}/`).replace(/\/?$/, "/");
+const SOURCE_REPO = process.env.SOURCE_REPO || "";
+const SITE_URL = (process.env.SITE_URL || "https://acharyanandusaji.github.io/RareFinds-docs/").replace(/\/?$/, "/");
 
 const pages = [
   { src: "README.md", out: "index.html", label: "Overview", group: "Start" },
@@ -180,7 +180,7 @@ function renderPage(page) {
     </a>
     <div class="top-actions">
       <span class="phase-chip">Phase 0</span>
-      <a class="github-link" href="https://github.com/${REPO}">GitHub</a>
+      ${SOURCE_REPO ? `<a class="github-link" href="https://github.com/${SOURCE_REPO}">Source</a>` : ""}
     </div>
   </header>
 
@@ -203,8 +203,8 @@ function renderPage(page) {
 ${body}
       </article>
       <footer class="page-footer">
-        <p>RareFinds · Phase 0 · Generated from the repository Markdown on ${new Date().toISOString().slice(0, 10)}.</p>
-        <p><a href="https://github.com/${REPO}">View the source repository</a> · <a href="${SITE_URL}">Documentation home</a></p>
+        <p>RareFinds · Phase 0 · Generated from the private source repository on ${new Date().toISOString().slice(0, 10)}.</p>
+        <p>${SOURCE_REPO ? `<a href="https://github.com/${SOURCE_REPO}">View the source repository</a> · ` : ""}<a href="${SITE_URL}">Documentation home</a></p>
       </footer>
     </main>
 
@@ -275,6 +275,23 @@ writeFileSync(join(OUT, "assets", "favicon.svg"), favicon);
 writeFileSync(join(OUT, ".nojekyll"), "");
 writeFileSync(join(OUT, "404.html"), notFoundPage());
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`);
+writeFileSync(
+  join(OUT, "README.md"),
+  `# RareFinds documentation
+
+Read-only HTML documentation for the RareFinds commerce platform (Phase 0).
+
+- Published site: ${SITE_URL}
+- This repository is **generated** from a private source repository. Do not edit
+  these files by hand; changes are overwritten on the next publish.
+- The site is static. It is not the storefront and has no API, database, or
+  payment processing.
+
+The source architecture, schema contract, decisions, event catalog, permission
+matrix, and provider interfaces are maintained privately until the platform is
+ready to publish.
+`,
+);
 
 const built = [];
 for (const page of pages) {

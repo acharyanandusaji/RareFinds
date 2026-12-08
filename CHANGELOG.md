@@ -31,6 +31,11 @@ Added:
 - `.env.example`, `.gitignore`.
 - `scripts/check-docs.mjs`: documentation integrity check (links, table catalog,
   ER coverage, event/permission uniqueness, feature status vocabulary, env keys).
+- `docs-site/`: read-only static documentation site (Markdown to HTML with
+  sidebar, per-page TOC, responsive layout, Mermaid ER/flow diagrams) plus
+  `publish.mjs`, which copies only the generated HTML to the public
+  `acharyanandusaji/RareFinds-docs` repository. The source repository stays
+  private. Published at <https://acharyanandusaji.github.io/RareFinds-docs/>.
 
 Changed after review:
 

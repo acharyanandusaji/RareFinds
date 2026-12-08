@@ -28,10 +28,11 @@ The three decisions that need your explicit confirmation before Phase 1:
 custom NestJS vs Medusa, GST/invoicing posture, and VPS vs serverless hosting.
 Defaults are applied and explained in `docs/DECISIONS.md`.
 
-**Read-only HTML version:** <https://acharyanandusaji.github.io/RareFinds/>
-(GitHub Pages, built from `main` by `.github/workflows/pages.yml`). It renders
-these documents only; it is not the storefront and has no API, database, or
-payment processing.
+**Read-only HTML version:** <https://acharyanandusaji.github.io/RareFinds-docs/>
+(GitHub Pages, served from the public `acharyanandusaji/RareFinds-docs`
+repository). The source repository stays private; only the generated static
+HTML is published. The site renders these documents only; it is not the
+storefront and has no API, database, or payment processing.
 
 ---
 
@@ -50,10 +51,10 @@ packages/
   ui/        shared design system
   config/    lint/ts/tailwind presets
 docs/        architecture contracts
-docs-site/   static documentation builder for GitHub Pages
+docs-site/   static documentation builder + publisher (GitHub Pages)
 scripts/     docs checker, backup/restore helpers
 docker/      Dockerfiles, Caddyfile
-.github/     workflows (Pages docs deploy today; CI in Phase 1)
+.github/     CI workflows (added in Phase 1)
 ```
 
 Nothing under `apps/` or `packages/` exists yet. The tree above is the Phase 1
@@ -86,6 +87,10 @@ node docs-site/build.mjs
 
 # 4. Preview the built site locally.
 npx --yes serve _site -l 4173
+
+# 5. Publish the built site to the public docs-only repository.
+#    Requires authenticated git/gh; the source repo itself stays private.
+node docs-site/publish.mjs
 ```
 
 To actually start local infrastructure (Postgres+pgvector, Redis, MinIO,
